@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Oliveira — Software Engineering Student</title>
+  <meta
+    name="description"
+    id="meta-description"
+    content="Portfolio of Lucas Oliveira, 2nd-year Software Engineering student focused on Python, Process Automation (RPA & AI), and Web Development."
+  />
+  <meta name="author" content="Lucas Oliveira" />
+  <meta name="theme-color" content="#090D16" />
+
+  <!-- Minimalist inline SVG favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827' stroke='%231F2937' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2338BDF8'%3ELO%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts (graceful system fallback for offline / local file:// usage) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            canvas: "#090D16",
+            surface: "#111827",
+            recessed: "#0B101B",
+            edge: "#1F2937",
+            accent: "#38BDF8"
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS adjustments -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="font-sans text-gray-200 antialiased selection:bg-sky-500/20 selection:text-white min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       1. Fixed Minimalist Navbar
+       ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-canvas/85 backdrop-blur-md border-b border-edge/80">
+    <nav class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between" aria-label="Primary Navigation">
+      <!-- Brand / Initials -->
+      <a
+        href="#top"
+        class="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-gray-100 hover:text-white transition-colors"
+      >
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface border border-edge font-mono text-xs font-semibold text-accent">
+          LO
+        </span>
+        <span>Lucas Oliveira</span>
+      </a>
+
+      <!-- Desktop Navigation & Language Switcher -->
+      <div class="hidden md:flex items-center gap-7">
+        <ul class="flex items-center gap-6 text-sm text-gray-400">
+          <li>
+            <a href="#about" data-i18n="nav.about" class="hover:text-gray-100 transition-colors">About</a>
+          </li>
+          <li>
+            <a href="#projects" data-i18n="nav.projects" class="hover:text-gray-100 transition-colors">Projects</a>
+          </li>
+          <li>
+            <a href="#skills" data-i18n="nav.skills" class="hover:text-gray-100 transition-colors">Skills</a>
+          </li>
+          <li>
+            <a href="#contact" data-i18n="nav.contact" class="hover:text-gray-100 transition-colors">Contact</a>
+          </li>
+        </ul>
+
+        <div class="h-4 w-px bg-edge" aria-hidden="true"></div>
+
+        <!-- Language Selector EN | PT -->
+        <div
+          class="inline-flex items-center rounded-lg bg-surface border border-edge p-0.5 font-mono text-xs"
+          role="group"
+          aria-label="Language selector"
+        >
+          <button
+            type="button"
+            data-lang-btn="en"
+            class="px-2.5 py-1 rounded-md font-medium transition-colors text-gray-100 bg-edge/90"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            data-lang-btn="pt"
+            class="px-2.5 py-1 rounded-md font-medium transition-colors text-gray-400 hover:text-gray-200"
+            aria-pressed="false"
+          >
+            PT
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Controls (Language Switcher + Menu Toggle) -->
+      <div class="flex items-center gap-2.5 md:hidden">
+        <div
+          class="inline-flex items-center rounded-lg bg-surface border border-edge p-0.5 font-mono text-xs"
+          role="group"
+          aria-label="Mobile language selector"
+        >
+          <button
+            type="button"
+            data-lang-btn="en"
+            class="px-2 py-1 rounded-md font-medium transition-colors text-gray-100 bg-edge/90"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            data-lang-btn="pt"
+            class="px-2 py-1 rounded-md font-medium transition-colors text-gray-400 hover:text-gray-200"
+            aria-pressed="false"
+          >
+            PT
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface border border-edge text-gray-300 hover:text-white transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-edge bg-canvas/95 backdrop-blur-md">
+      <ul class="max-w-5xl mx-auto px-5 py-4 flex flex-col gap-3 text-sm text-gray-300">
+        <li>
+          <a href="#about" data-mobile-link data-i18n="nav.about" class="block py-1.5 hover:text-white transition-colors">About</a>
+        </li>
+        <li>
+          <a href="#projects" data-mobile-link data-i18n="nav.projects" class="block py-1.5 hover:text-white transition-colors">Projects</a>
+        </li>
+        <li>
+          <a href="#skills" data-mobile-link data-i18n="nav.skills" class="block py-1.5 hover:text-white transition-colors">Skills</a>
+        </li>
+        <li>
+          <a href="#contact" data-mobile-link data-i18n="nav.contact" class="block py-1.5 hover:text-white transition-colors">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-6 pt-28 sm:pt-36 pb-20 space-y-24 sm:space-y-28">
+
+    <!-- ===================================================================
+         2. Hero Section
+         =================================================================== -->
+    <section aria-labelledby="hero-name" class="pt-2 sm:pt-4">
+      <!-- Availability & Location Pill -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 text-xs font-mono text-gray-400">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-edge text-gray-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Open to Internships &amp; Junior Roles</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-gray-400">
+          <svg class="w-3.5 h-3.5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+          <span data-i18n="hero.location">Lisbon / Torres Vedras, Portugal</span>
+        </span>
+      </div>
+
+      <!-- Name & Headline -->
+      <h1 id="hero-name" class="text-3xl sm:text-5xl font-bold tracking-tight text-gray-100">
+        Lucas Oliveira
+      </h1>
+      <p
+        data-i18n="hero.headline"
+        class="mt-3 text-base sm:text-xl font-medium text-accent/90 tracking-tight"
+      >
+        Software Engineering Student | Python, Automation &amp; Web Development
+      </p>
+
+      <!-- Short Direct Intro -->
+      <p
+        data-i18n="hero.summary"
+        class="mt-5 max-w-2xl text-sm sm:text-base text-gray-400 leading-relaxed"
+      >
+        Building practical software in Python, process automation workflows (RPA &amp; applied AI), and fast, responsive web interfaces that turn manual tasks into reliable systems.
+      </p>
+
+      <!-- Primary CTAs -->
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-colors"
+        >
+          <span data-i18n="hero.ctaProjects">View Projects</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+
+        <a
+          href="https://github.com/Lucasviniciusmo04"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface hover:bg-gray-800/80 border border-edge hover:border-gray-700 text-gray-200 font-medium text-sm transition-colors"
+        >
+          <svg width="16" height="16" class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span data-i18n="hero.ctaGithub">GitHub</span>
+        </a>
+
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface hover:bg-gray-800/80 border border-edge hover:border-gray-700 text-gray-200 font-medium text-sm transition-colors"
+        >
+          <svg class="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <span data-i18n="hero.ctaContact">Contact</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. About Me Section (Max 2 concise paragraphs)
+         =================================================================== -->
+    <section id="about" aria-labelledby="about-heading" class="border-t border-edge/80 pt-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+        <div class="md:col-span-4">
+          <p data-i18n="about.label" class="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+            01 / About
+          </p>
+          <h2 id="about-heading" data-i18n="about.title" class="text-xl sm:text-2xl font-semibold text-gray-100 tracking-tight">
+            About Me
+          </h2>
+        </div>
+
+        <div id="about-paragraphs" class="md:col-span-8 space-y-4 text-sm sm:text-base text-gray-400 leading-relaxed">
+          <!-- Populated dynamically from data/projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. Featured Projects (2-col desktop, 1-col mobile)
+         =================================================================== -->
+    <section id="projects" aria-labelledby="projects-heading" class="border-t border-edge/80 pt-14">
+      <div class="mb-8">
+        <p data-i18n="projects.label" class="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+          02 / Work
+        </p>
+        <h2 id="projects-heading" data-i18n="projects.title" class="text-xl sm:text-2xl font-semibold text-gray-100 tracking-tight">
+          Featured Projects
+        </h2>
+        <p data-i18n="projects.subtitle" class="mt-2 text-sm text-gray-400 max-w-2xl">
+          Selected practical projects spanning AI-assisted retrieval, web automation, RPA workflows, and responsive web development.
+        </p>
+      </div>
+
+      <!-- Dynamic Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered dynamically by js/app.js from data/projects.js -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. Technical Skills (Categorized badges — zero percentage bars)
+         =================================================================== -->
+    <section id="skills" aria-labelledby="skills-heading" class="border-t border-edge/80 pt-14">
+      <div class="mb-8">
+        <p data-i18n="skills.label" class="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+          03 / Stack
+        </p>
+        <h2 id="skills-heading" data-i18n="skills.title" class="text-xl sm:text-2xl font-semibold text-gray-100 tracking-tight">
+          Technical Skills
+        </h2>
+        <p data-i18n="skills.subtitle" class="mt-2 text-sm text-gray-400 max-w-2xl">
+          Core technologies and tools used across academic coursework and practical projects.
+        </p>
+      </div>
+
+      <!-- Dynamic Skills Categories Grid -->
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Rendered dynamically by js/app.js from data/projects.js -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. Contact Section
+         =================================================================== -->
+    <section id="contact" aria-labelledby="contact-heading" class="border-t border-edge/80 pt-14">
+      <div class="mb-8">
+        <p data-i18n="contact.label" class="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+          04 / Contact
+        </p>
+        <h2 id="contact-heading" data-i18n="contact.title" class="text-xl sm:text-2xl font-semibold text-gray-100 tracking-tight">
+          Get in Touch
+        </h2>
+        <p data-i18n="contact.subtitle" class="mt-2 text-sm sm:text-base text-gray-400 max-w-2xl leading-relaxed">
+          Available for internships, trainee/junior positions, or technical collaborations in Software Development, IT, and Automation. Feel free to reach out directly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- LinkedIn Card -->
+        <a
+          href="https://www.linkedin.com/in/lucasoliviera/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col justify-between p-5 rounded-xl bg-surface border border-edge hover:border-gray-700 transition-colors"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-recessed border border-edge text-accent">
+              <svg width="16" height="16" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </span>
+            <svg class="w-4 h-4 text-gray-500 group-hover:text-gray-300 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+            </svg>
+          </div>
+          <div>
+            <p data-i18n="contact.linkedinLabel" class="text-xs font-mono uppercase tracking-wider text-gray-400">LinkedIn</p>
+            <p data-i18n="contact.linkedinAction" class="mt-1 text-sm font-medium text-gray-100 group-hover:text-white">
+              Connect on LinkedIn
+            </p>
+            <p class="mt-0.5 text-xs text-gray-500 truncate">linkedin.com/in/lucasoliviera</p>
+          </div>
+        </a>
+
+        <!-- GitHub Card -->
+        <a
+          href="https://github.com/Lucasviniciusmo04"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col justify-between p-5 rounded-xl bg-surface border border-edge hover:border-gray-700 transition-colors"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-recessed border border-edge text-accent">
+              <svg width="16" height="16" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </span>
+            <svg class="w-4 h-4 text-gray-500 group-hover:text-gray-300 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+            </svg>
+          </div>
+          <div>
+            <p data-i18n="contact.githubLabel" class="text-xs font-mono uppercase tracking-wider text-gray-400">GitHub</p>
+            <p data-i18n="contact.githubAction" class="mt-1 text-sm font-medium text-gray-100 group-hover:text-white">
+              Explore Repositories
+            </p>
+            <p class="mt-0.5 text-xs text-gray-500 truncate">github.com/Lucasviniciusmo04</p>
+          </div>
+        </a>
+
+        <!-- Email Card with Copy Button & Feedback -->
+        <div class="flex flex-col justify-between p-5 rounded-xl bg-surface border border-edge">
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-recessed border border-edge text-accent">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </span>
+
+            <a
+              href="mailto:lucasviniciusmo@gmail.com"
+              data-i18n="contact.sendEmailBtn"
+              class="text-xs font-mono text-gray-400 hover:text-accent transition-colors"
+            >
+              Send Email
+            </a>
+          </div>
+
+          <div>
+            <p data-i18n="contact.emailLabel" class="text-xs font-mono uppercase tracking-wider text-gray-400">Email</p>
+            <p class="mt-1 text-sm font-medium text-gray-100 break-all">lucasviniciusmo@gmail.com</p>
+
+            <button
+              type="button"
+              id="copy-email-btn"
+              class="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-recessed hover:bg-gray-800/80 border border-edge hover:border-gray-700 text-xs font-medium text-gray-200 transition-colors"
+            >
+              <svg id="copy-icon-default" class="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+              <svg id="copy-icon-check" class="w-3.5 h-3.5 text-emerald-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+              <span id="copy-email-label" data-i18n="contact.copyBtn">Copy Email</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Minimalist Footer
+       ===================================================================== -->
+  <footer class="border-t border-edge/80 py-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+      <p data-i18n="footer.copyright">© 2026 Lucas Oliveira</p>
+      <p data-i18n="footer.location" class="font-mono">Lisbon / Torres Vedras, Portugal</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Accessible Project Details Modal
+       ===================================================================== -->
+  <div
+    id="project-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div
+      class="modal-panel relative w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden rounded-2xl bg-surface border border-edge shadow-2xl"
+    >
+      <!-- Modal Top Header -->
+      <div class="shrink-0 flex items-start justify-between gap-4 px-6 py-4 bg-surface border-b border-edge">
+        <div>
+          <p id="modal-category" class="font-mono text-xs text-accent mb-1"></p>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-semibold text-gray-100"></h3>
+        </div>
+        <button
+          type="button"
+          id="modal-close-btn"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-recessed border border-edge text-gray-400 hover:text-white transition-colors shrink-0"
+          aria-label="Close modal"
+        >
+          <svg width="16" height="16" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modal-body" class="flex-1 overflow-y-auto p-6 space-y-6 text-sm text-gray-300 leading-relaxed">
+        <!-- Populated dynamically by js/app.js -->
+      </div>
+
+      <!-- Modal Fixed Footer Actions -->
+      <div
+        id="modal-footer"
+        class="shrink-0 px-6 py-4 bg-recessed/70 border-t border-edge flex flex-wrap items-center justify-between gap-3"
+      >
+        <!-- Populated dynamically by js/app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (Direct script tags for seamless file:// and GitHub Pages support) -->
+  <script src="data/projects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
